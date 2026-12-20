@@ -168,6 +168,12 @@
       font-size: 28px;
     }
 
+    .song-player {
+      display: block;
+      width: 100%;
+      height: 54px;
+    }
+
     footer {
       margin-top: 26px;
       color: #d7b9c8;
@@ -190,6 +196,12 @@
     </section>
 
     <div id="content">
+      <section class="section">
+        <h2>أغنيتنا ❤️</h2>
+        <audio id="song" class="song-player" src="song.mp3" preload="auto" controls></audio>
+        <div id="song-status" role="status" aria-live="polite"></div>
+      </section>
+
       <section class="section">
         <h2>بص يا فيلو ❤️</h2>
         <div class="message">بص أنا أعرفك من فترة قليلة جامد، بس يعلم ربنا قيمتك عندي. حابب أقولك كل سنة وإنت طيب، وربنا يديم المحبة بينا ❤️</div>
@@ -238,6 +250,12 @@
       button.textContent = 'اتفتحت المفاجأة ❤️';
       input.disabled = true;
       button.disabled = true;
+
+      const song = document.getElementById('song');
+      song.play().catch(() => {
+        document.getElementById('song-status').textContent = 'اضغط زر التشغيل علشان تسمع الأغنية ❤️';
+      });
+
       document.getElementById('content').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
